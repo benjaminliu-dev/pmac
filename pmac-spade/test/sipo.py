@@ -1,4 +1,4 @@
-# top = serial::sipo
+# top = sipo::sipo
 
 from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge, RisingEdge, Timer
@@ -12,7 +12,7 @@ async def test_sipo(dut):
     clk = dut.clk_i
     s.i.rst_n = "false"
     s.i.en_n = "false"
-    input_values = [0, 1, 0, 3, 0, 2] 
+    input_values = [0,1,0,3,0,2,0,4,0,5,0,6,0,0,0,0]
     await Timer(1, unit="ns")
     cocotb.start_soon(Clock(clk, period=31.25, unit="ns").start())
     await RisingEdge(clk)
@@ -25,4 +25,4 @@ async def test_sipo(dut):
         s.i.rst_n = "true"
 
     s.i.en_n = "true"
-    assert int(dut.output__.value) == 0x010302
+    assert int(dut.output__.value) == 0x0103020405060000

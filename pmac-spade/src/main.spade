@@ -1,6 +1,7 @@
 mod serial;
 mod mac;
-mod piso;
+mod sipo;
+mod dir_switch;
 
 #[no_mangle(all)]
 entity tt_um_pmac(

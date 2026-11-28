@@ -1,0 +1,12 @@
+fn dir_switch(out_mode: bool) -> uint<8> {
+    if out_mode{
+        0xFF
+    } else {
+        0x00
+    }
+}
+
+// its 8 because we want to switch all 8 lines
+
+//outmode = 0xFF then thats 16 lines in and 8 lines out
+//outmode = 0x00 then thats 8 in and 16 out
