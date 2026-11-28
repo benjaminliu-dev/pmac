@@ -1,0 +1,3 @@
+fn op_select(rdr: uint<64>, op_sel: bool) -> (int<8>, int<8>, int<8>){
+    let store: uint<24> = if op_sel{};
+}
