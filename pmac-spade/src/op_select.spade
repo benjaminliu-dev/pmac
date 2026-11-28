@@ -1,3 +1,16 @@
-fn op_select(rdr: uint<64>, op_sel: bool) -> (int<8>, int<8>, int<8>){
-    let store: uint<24> = if op_sel{};
+enum Cmd { Clear, Output, Compute, Hold }
+
+fn op_select(rdr: uint<24>, cmd: uint<8>) -> (int<8>, int<8>, int<8>, Cmd){
+    let a: uint<8> = trunc(rdr >> 16);
+    let b: uint<8> = trunc(rdr >> 8);
+    let c: uint<8> = trunc(rdr);
+    let cmd_bits: uint<2> = trunc(cmd);
+    
+    
+
+    let mode: Cmd = if cmd_bits == 0b00 {Cmd::Compute} else if cmd_bits == 0b01 {Cmd::Clear} else if cmd_bits == 0b10 {Cmd::Output} else {Cmd::Hold};
+
+    // 0b00 = 00 for compute no out for standard
+    
+    (a.as_int(), b.as_int(), c.as_int(), mode)
 }
