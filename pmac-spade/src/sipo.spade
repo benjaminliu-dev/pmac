@@ -1,0 +1,11 @@
+entity sipo(
+    clk: clock,
+    rst_n: bool,
+    en_n: bool,
+    sdi: uint<4>
+)
+-> uint<64> {
+    reg(clk) rdr: uint<64> reset(!rst_n: 0) = if !en_n { (rdr << 4) | zext(sdi) } else {rdr};
+
+    rdr
+}

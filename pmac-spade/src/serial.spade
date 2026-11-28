@@ -8,5 +8,11 @@ entity serial(
     rdr: inv uint<16>,
     tdr: uint<8>
 ) {
-    
+    reg(clk) p_out_reg reset(!rst_n: 0) = if !en_n { tdr } else { p_out_reg };
+    reg(clk) rdr_reg reset(!rst_n: 0) = if !en_n { p_in } else { rdr_reg }; // had to change conditional
+
+    set p_out = p_out_reg;
+    set rdr = rdr_reg;
 }
+
+
