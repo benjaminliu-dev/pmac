@@ -100,5 +100,70 @@ entity tt_um_pmac(
     );
 
 
+    // Serial (serial model not added yet)
+    reg(clk) tdr: int<16> = 0i24;
+    reg(clk) rdr: inv int<16> = 0i24;
+    let (rdr, rdr_port) = port();
+    reg switch_mode: bool = false; // false: input, true: output
+    reg(clk) cycle_count: uint<8> = 0u8;
+    reg fully_loaded: bool = if cycle_count == 6 { true } else { false };
+
+    if !switch_mode && ! fully_loaded {
+        if cycle_count == 0 {
+            set core0_bias = rdr_port[0..4];
+            set core1_bias = rdr_port[4..8];
+            set core2_bias = rdr_port[8..12];
+            set core3_bias = rdr_port[12..16];
+            set cycle_count = trunc(cycle_count + 1);
+        } else if cycle_count == 1 {
+            set core0_bias = rdr_port[0..4];
+            set core1_bias = rdr_port[4..8];
+            set core2_bias = rdr_port[8..12];
+            set core3_bias = rdr_port[12..16];
+            set cycle_count = trunc(cycle_count + 1);
+        } else if cycle_count == 2 {
+            set core0_di_a = rdr_port[0..4];
+            set core1_di_a = rdr_port[4..8];
+            set core2_di_a = rdr_port[8..12];
+            set core3_di_a = rdr_port[12..16];
+            set cycle_count = trunc(cycle_count + 1);
+        } else if cycle_count == 3 {
+            set core0_di_a = rdr_port[0..4];
+            set core1_di_a = rdr_port[4..8];
+            set core2_di_a = rdr_port[8..12];
+            set core3_di_a = rdr_port[12..16];
+            set cycle_count = trunc(cycle_count + 1);
+        } else if cycle_count == 4 {
+            set core0_di_b = rdr_port[0..4];
+            set core1_di_b = rdr_port[4..8];
+            set core2_di_b = rdr_port[8..12];
+            set core3_di_b = rdr_port[12..16];
+            set cycle_count = trunc(cycle_count + 1);
+        } else if cycle_count == 5 {
+            set core0_di_b = rdr_port[0..4];
+            set core1_di_b = rdr_port[4..8];
+            set core2_di_b = rdr_port[8..12];
+            set core3_di_b = rdr_port[12..16];
+            set cycle_count = trunc(cycle_count + 1);
+        } else if cycle_count == 6 {
+            set core0_rst_n = if rdr_port[0..2] == 0b00 { false } else { true };
+            set core1_rst_n = if rdr_port[2..4] == 0b00 { false } else { true };
+            set core2_rst_n = if rdr_port[4..6] == 0b00 { false } else { true };
+            set core3_rst_n = if rdr_port[6..8] == 0b00 { false } else { true };
+
+
+            set core0_en_n = if rdr_port[0..2] == 0b11 { false } else { true };
+            set core1_en_n = if rdr_port[2..4] == 0b11 { false } else { true };
+            set core2_en_n = if rdr_port[4..6] == 0b11 { false } else { true };
+            set core3_en_n = if rdr_port[6..8] == 0b11 { false } else { true };
+
+
+            set core0_oe = if rdr_port[0..2] == 0b01 { true } else { false };
+            set core1_oe = if rdr_port[2..4] == 0b01 { true } else { false };
+            set core2_oe = if rdr_port[4..6] == 0b01 { true } else { false };
+            set core3_oe = if rdr_port[6..8] == 0b01 { true } else { false };
+        } else {}
+    } else {}
+    
     
 }
