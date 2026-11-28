@@ -15,11 +15,12 @@ async def test_mac_accumulation(dut):
     s.i.bias = "0"
     s.i.di_a = "0"
     s.i.di_b = "0"
+    s.i.oe = "false"
     await Timer(1, unit="ns")
     cocotb.start_soon(Clock(clk, period=31.25, unit="ns").start())
     await RisingEdge(clk)
     await FallingEdge(clk)
-    assert int(dut.output__.value) == 0
+    assert int(dut.out_o.value) == 0
 
 @cocotb.test()
 async def test_mac_accumulate_and_hold(dut):
@@ -39,17 +40,22 @@ async def test_mac_accumulate_and_hold(dut):
     s.i.di_b = "3"
     s.i.bias = "2"
     s.i.en_n = "false"
+    s.i.oe = "true"
 
     test_list = [5, 10, 15]
+
+    # The core registers its operands before adding them to the accumulator.
+    await RisingEdge(clk)
+    await FallingEdge(clk)
 
     for i in range(len(test_list)):
         await RisingEdge(clk)
         await FallingEdge(clk)
-        assert int(dut.output__.value) == test_list[i]
+        assert int(dut.out_o.value) == test_list[i]
 
     s.i.en_n = "true"
 
-    assert int(dut.output__.value) == 15
+    assert int(dut.out_o.value) == 15
 
 @cocotb.test()
 async def test_mac_overflow(dut):
@@ -60,6 +66,7 @@ async def test_mac_overflow(dut):
     s.i.bias = "0"
     s.i.di_a = "0"
     s.i.di_b = "0"
+    s.i.oe = "true"
     await Timer(1, unit="ns")
     cocotb.start_soon(Clock(clk, period=31.25, unit="ns").start()) 
     await RisingEdge(clk)
@@ -70,31 +77,19 @@ async def test_mac_overflow(dut):
     s.i.di_b = "-128"
     s.i.bias = "127"
 
+    # Capture the first operands; accumulation starts on the next edge.
+    await RisingEdge(clk)
+    await FallingEdge(clk)
+
     expected_value = 0
-    for i in range(508):
+    # Keep the same operands enabled through the wrap. The registered enable
+    # and operands then advance together without a transition bubble.
+    for _ in range(509):
         expected_value += 16511
         await RisingEdge(clk)
         await FallingEdge(clk)
-        assert int(dut.output__.value) == expected_value
-
-    s.i.di_a = "8"
-    s.i.di_b = "127"
-    s.i.bias = "3"
-
-    expected_value += 1019
-
-    await RisingEdge(clk)
-    await FallingEdge(clk)
-    assert int(dut.output__.value) == 8388607
-
-    s.i.di_a = "1"
-    s.i.di_b = "1"
-    s.i.bias = "0"
-
-    await RisingEdge(clk)
-    await FallingEdge(clk)
-
-    assert int(dut.output__.value.to_signed()) == -8388608
+        expected_signed = (expected_value + (1 << 23)) % (1 << 24) - (1 << 23)
+        assert dut.out_o.value.to_signed() == expected_signed
 
 
 

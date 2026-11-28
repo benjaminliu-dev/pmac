@@ -1,22 +1,30 @@
 
-entity mac(
+pub entity mac(
     clk: clock,
     rst_n: bool,
     en_n: bool, 
     bias: int<8>,
     di_a: int<8>,
-    di_b: int<8>
-) -> int<24> {
+    di_b: int<8>,
+    out: inv int<24>,
+    oe: bool // output enable
+) {
+    reg(clk) product: int<16> reset(!rst_n: 0) = di_a * di_b;
+    reg(clk) bias_reg: int<8> reset(!rst_n: 0) = bias;
+    reg(clk) en_n_reg: bool reset(!rst_n: true) = en_n;
+    
+    let sum: int<25> = sext(product) + sext(bias_reg);
+    let term: int<24> = trunc(sum);
 
-    let product: int<16> = di_a * di_b;
-    let product_ext: int<24> = sext(product);
-    let bias_ext: int<24> = sext(bias);
-    let term: int<24> = trunc(product_ext + bias_ext);
-
-    reg(clk) acc: int<24> reset(!rst_n: 0) = if !en_n {
+    reg(clk) acc: int<24> reset(!rst_n: 0) = if !en_n_reg {
         trunc(acc + term)
     } else {
         acc
     };
-    acc
+
+    set out = if oe { 
+        acc
+    } else {
+        0i24
+    };
 }
