@@ -1,0 +1,16 @@
+pub entity tdr_mux(
+    clk: clock,
+    rst_n: bool,
+    load_n: bool,
+    r0: int<24>,
+    r1: int<24>,
+    r2: int<24>,
+    r3: int<24>,
+    byte_sel: uint<3>,
+) -> (uint<8>, uint<8>){
+    reg(clk) tdr: uint<96> reset(!rst_n: 0) = if !load_n {(zext(r0.as_uint())) | (zext(r1.as_uint()) << 24) | (zext(r2.as_uint()) << 48) | (zext(r3.as_uint()) << 72)} else {tdr};
+    let result = match byte_sel {0 => (trunc(tdr), trunc(tdr >> 8)), 1 => (trunc(tdr >> 16), trunc(tdr >> 24)), 2 => (trunc(tdr >> 32), trunc(tdr >> 40)), 3 => (trunc(tdr >> 48), trunc(tdr >> 56)), 4 => (trunc(tdr >> 64), trunc(tdr >> 72)), 5 => (trunc(tdr >> 80), trunc(tdr >> 88)), _ => (0, 0)};
+
+    result
+}
+

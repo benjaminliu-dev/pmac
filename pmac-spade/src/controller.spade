@@ -1,0 +1,25 @@
+pub entity controller(
+    ui_in: uint<8>,
+    clk: clock,
+    rst_n: bool,
+
+) -> (bool, bool, bool, bool, bool, uint<3>) {
+    decl cycle;
+    reg(clk) cmd: uint<8> reset(!rst_n: 0) = if cycle == 6 { ui_in } else { cmd };
+    let cmd_bits: uint<2> = trunc(cmd);
+    reg(clk) cycle: uint<4> reset(!rst_n: 0) = if cycle == 7 && cmd_bits != 0b10 { 0 } else if cycle == 14 { 0 } else { trunc(cycle + 1) };
+    
+
+    
+    let sipo_en_n: bool = !(cycle < 6);
+    let mac_en_n: bool = !(cycle == 7 && cmd_bits == 0b11);
+    let clr: bool = cycle == 7 && cmd_bits == 0b01;
+    let tdr_load_n: bool = !(cycle == 7 && cmd_bits == 0b10);
+    let out_mode: bool = cycle >= 8 && cycle <= 13;
+    let byte_sel: uint<3> = trunc(cycle - 8);
+
+
+    (sipo_en_n, mac_en_n, clr, tdr_load_n, out_mode, byte_sel)
+}
+
+// pub was used cuz controller wasnt accessible from main

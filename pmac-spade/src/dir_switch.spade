@@ -1,4 +1,4 @@
-fn dir_switch(out_mode: bool) -> uint<8> {
+pub fn dir_switch(out_mode: bool) -> uint<8> {
     if out_mode{
         0xFF
     } else {

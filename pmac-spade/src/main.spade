@@ -3,7 +3,12 @@ mod mac;
 mod sipo;
 mod dir_switch;
 mod op_select;
+mod tdr_mux;
+mod controller;
 
+// Top level: pure wiring, no logic.
+//   ui_in + uio_in (16 pins) -> 4 nibbles -> 4 SIPOs -> op_select -> 4 MACs -> tdr_mux -> uo_out + uio_out
+//   controller sequences everything from a 15-cycle counter.
 #[no_mangle(all)]
 entity tt_um_pmac(
     clk: clock,
@@ -15,158 +20,49 @@ entity tt_um_pmac(
     uio_out: inv uint<8>,
     uio_oe: inv uint<8>,
 ) {
-    // Drive dedicated outputs
-    set uo_out = 0;
+    // ---- Controller ----
+    // outputs: sipo_en_n, mac_en_n, clr, tdr_load_n, out_mode, byte_sel
+    let (sipo_en_n, mac_en_n, clr, tdr_load_n, out_mode, byte_sel) =
+        inst controller::controller(ui_in, clk, rst_n);
 
-    // Configure bidirectional pins (0 = input, 1 = output per bit)
-    set uio_out = 0;
-    set uio_oe = 0;
+    // ---- Input pins -> 4 nibbles (4 pins per core) ----
+    // core 0 = ui_in[3:0], core 1 = ui_in[7:4], core 2 = uio_in[3:0], core 3 = uio_in[7:4]
+    let pins: uint<16> = (zext(uio_in) << 8) | zext(ui_in);
+    let n0: uint<4> = trunc(pins);
+    let n1: uint<4> = trunc(pins >> 4);
+    let n2: uint<4> = trunc(pins >> 8);
+    let n3: uint<4> = trunc(pins >> 12);
 
-    reg(clk) core0_rst_n: bool = true;
-    reg(clk) core0_en_n: bool = false;
-    reg(clk) core0_oe: bool = false;
-    reg(clk) core0_di_a: int<8> = 0i8;
-    reg(clk) core0_di_b: int<8> = 0i8;
-    reg(clk) core0_bias: int<8> = 0i8;
-    reg(clk) core0_out: int<24> = 0i24;
-    let (core0_out, core0_out_inv) = port();
+    // ---- 4 SIPOs (RDR0..RDR3) ----
+    let rdr0 = inst sipo::sipo(clk, rst_n, sipo_en_n, n0);
+    let rdr1 = inst sipo::sipo(clk, rst_n, sipo_en_n, n1);
+    let rdr2 = inst sipo::sipo(clk, rst_n, sipo_en_n, n2);
+    let rdr3 = inst sipo::sipo(clk, rst_n, sipo_en_n, n3);
 
-    let core0 = inst mac::mac(
-        clk,
-        core0_rst_n,
-        core0_en_n,
-        core0_bias,
-        core0_di_a,
-        core0_di_b,
-        core0_out_inv,
-        core0_oe
-    );
+    // ---- Split each RDR into A, B, C (command decode is done by the controller) ----
+    let (a0, b0, c0, _m0) = op_select::op_select(rdr0, 0);
+    let (a1, b1, c1, _m1) = op_select::op_select(rdr1, 0);
+    let (a2, b2, c2, _m2) = op_select::op_select(rdr2, 0);
+    let (a3, b3, c3, _m3) = op_select::op_select(rdr3, 0);
 
-    reg(clk) core1_rst_n: bool = true;
-    reg(clk) core1_en_n: bool = false;
-    reg(clk) core1_oe: bool = false;
-    reg(clk) core1_di_a: int<8> = 0i8;
-    reg(clk) core1_di_b: int<8> = 0i8;
-    reg(clk) core1_bias: int<8> = 0i8;
-    reg(clk) core1_out: int<24> = 0i24;
-    let (core1_out, core1_out_inv) = port();
+    // ---- 4 MACs ----
+    // Clear command = synchronous reset of the MACs only.
+    let mac_rst_n = rst_n && !clr;
 
-    let core1 = inst mac::mac(
-        clk,
-        core1_rst_n,
-        core1_en_n,
-        core1_bias,
-        core1_di_a,
-        core1_di_b,
-        core1_out_inv,
-        core1_oe
-    );
+    // mac(clk, rst_n, en_n, bias, di_a, di_b, out, oe) -- note: bias comes first
+    let (acc0, acc0_inv) = port();
+    let (acc1, acc1_inv) = port();
+    let (acc2, acc2_inv) = port();
+    let (acc3, acc3_inv) = port();
+    let _core0 = inst mac::mac(clk, mac_rst_n, mac_en_n, c0, a0, b0, acc0_inv, true);
+    let _core1 = inst mac::mac(clk, mac_rst_n, mac_en_n, c1, a1, b1, acc1_inv, true);
+    let _core2 = inst mac::mac(clk, mac_rst_n, mac_en_n, c2, a2, b2, acc2_inv, true);
+    let _core3 = inst mac::mac(clk, mac_rst_n, mac_en_n, c3, a3, b3, acc3_inv, true);
 
-    reg(clk) core2_rst_n: bool = true;
-    reg(clk) core2_en_n: bool = false;
-    reg(clk) core2_oe: bool = false;
-    reg(clk) core2_di_a: int<8> = 0i8;
-    reg(clk) core2_di_b: int<8> = 0i8;
-    reg(clk) core2_bias: int<8> = 0i8;
-    reg(clk) core2_out: int<24> = 0i24;
-    let (core2_out, core2_out_inv) = port();
+    // ---- Output: TDR snapshot + byte mux ----
+    let (lo, hi) = inst tdr_mux::tdr_mux(clk, rst_n, tdr_load_n, acc0, acc1, acc2, acc3, byte_sel);
 
-    let core2 = inst mac::mac(
-        clk,
-        core2_rst_n,
-        core2_en_n,
-        core2_bias,
-        core2_di_a,
-        core2_di_b,
-        core2_out_inv,
-        core2_oe
-    );
-
-    reg(clk) core3_rst_n: bool = true;
-    reg(clk) core3_en_n: bool = false;
-    reg(clk) core3_oe: bool = false;
-    reg(clk) core3_di_a: int<8> = 0i8;
-    reg(clk) core3_di_b: int<8> = 0i8;
-    reg(clk) core3_bias: int<8> = 0i8;
-    reg(clk) core3_out: int<24> = 0i24;
-    let (core3_out, core3_out_inv) = port();
-
-    let core3 = inst mac::mac(
-        clk,
-        core3_rst_n,
-        core3_en_n,
-        core3_bias,
-        core3_di_a,
-        core3_di_b,
-        core3_out_inv,
-        core3_oe
-    );
-
-
-    // Serial (serial model not added yet)
-    reg(clk) tdr: int<16> = 0i24;
-    reg(clk) rdr: inv int<16> = 0i24;
-    let (rdr, rdr_port) = port();
-    reg switch_mode: bool = false; // false: input, true: output
-    reg(clk) cycle_count: uint<8> = 0u8;
-    reg fully_loaded: bool = if cycle_count == 6 { true } else { false };
-
-    if !switch_mode && ! fully_loaded {
-        if cycle_count == 0 {
-            set core0_bias = rdr_port[0..4];
-            set core1_bias = rdr_port[4..8];
-            set core2_bias = rdr_port[8..12];
-            set core3_bias = rdr_port[12..16];
-            set cycle_count = trunc(cycle_count + 1);
-        } else if cycle_count == 1 {
-            set core0_bias = rdr_port[0..4];
-            set core1_bias = rdr_port[4..8];
-            set core2_bias = rdr_port[8..12];
-            set core3_bias = rdr_port[12..16];
-            set cycle_count = trunc(cycle_count + 1);
-        } else if cycle_count == 2 {
-            set core0_di_a = rdr_port[0..4];
-            set core1_di_a = rdr_port[4..8];
-            set core2_di_a = rdr_port[8..12];
-            set core3_di_a = rdr_port[12..16];
-            set cycle_count = trunc(cycle_count + 1);
-        } else if cycle_count == 3 {
-            set core0_di_a = rdr_port[0..4];
-            set core1_di_a = rdr_port[4..8];
-            set core2_di_a = rdr_port[8..12];
-            set core3_di_a = rdr_port[12..16];
-            set cycle_count = trunc(cycle_count + 1);
-        } else if cycle_count == 4 {
-            set core0_di_b = rdr_port[0..4];
-            set core1_di_b = rdr_port[4..8];
-            set core2_di_b = rdr_port[8..12];
-            set core3_di_b = rdr_port[12..16];
-            set cycle_count = trunc(cycle_count + 1);
-        } else if cycle_count == 5 {
-            set core0_di_b = rdr_port[0..4];
-            set core1_di_b = rdr_port[4..8];
-            set core2_di_b = rdr_port[8..12];
-            set core3_di_b = rdr_port[12..16];
-            set cycle_count = trunc(cycle_count + 1);
-        } else if cycle_count == 6 {
-            set core0_rst_n = if rdr_port[0..2] == 0b00 { false } else { true };
-            set core1_rst_n = if rdr_port[2..4] == 0b00 { false } else { true };
-            set core2_rst_n = if rdr_port[4..6] == 0b00 { false } else { true };
-            set core3_rst_n = if rdr_port[6..8] == 0b00 { false } else { true };
-
-
-            set core0_en_n = if rdr_port[0..2] == 0b11 { false } else { true };
-            set core1_en_n = if rdr_port[2..4] == 0b11 { false } else { true };
-            set core2_en_n = if rdr_port[4..6] == 0b11 { false } else { true };
-            set core3_en_n = if rdr_port[6..8] == 0b11 { false } else { true };
-
-
-            set core0_oe = if rdr_port[0..2] == 0b01 { true } else { false };
-            set core1_oe = if rdr_port[2..4] == 0b01 { true } else { false };
-            set core2_oe = if rdr_port[4..6] == 0b01 { true } else { false };
-            set core3_oe = if rdr_port[6..8] == 0b01 { true } else { false };
-        } else {}
-    } else {}
-    
-    
+    set uo_out = lo;
+    set uio_out = hi;
+    set uio_oe = dir_switch::dir_switch(out_mode);
 }

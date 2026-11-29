@@ -1,4 +1,4 @@
-entity sipo(
+pub entity sipo(
     clk: clock,
     rst_n: bool,
     en_n: bool,

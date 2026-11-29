@@ -1,6 +1,6 @@
-enum Cmd { Clear, Output, Compute, Hold }
+pub enum Cmd { Clear, Output, Compute, Hold }
 
-fn op_select(rdr: uint<24>, cmd: uint<8>) -> (int<8>, int<8>, int<8>, Cmd){
+pub fn op_select(rdr: uint<24>, cmd: uint<8>) -> (int<8>, int<8>, int<8>, Cmd){
     let a: uint<8> = trunc(rdr >> 16);
     let b: uint<8> = trunc(rdr >> 8);
     let c: uint<8> = trunc(rdr);
