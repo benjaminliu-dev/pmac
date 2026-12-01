@@ -13,12 +13,12 @@
 `endif
 
 
-module \std::cdc::sync2[2081]  (
+module \std::cdc::sync2[2069]  (
         input clk_i,
         input input_i,
         output output__
     );
-    `COCOTB_CODE( std::cdc::sync2[2081] )
+    `COCOTB_CODE( std::cdc::sync2[2069] )
     logic \clk ;
     assign \clk  = clk_i;
     logic \input ;
@@ -51,7 +51,7 @@ module \std::cdc::sync2_bool  (
     logic _e_496;
     (* src = "<compiler dir>/stdlib/cdc.spade:31,14" *)
     
-    \std::cdc::sync2[2081]  \sync2_0 (.clk_i(\clk ), .input_i(\input ), .output__(_e_496));
+    \std::cdc::sync2[2069]  \sync2_0 (.clk_i(\clk ), .input_i(\input ), .output__(_e_496));
     assign output__ = _e_496;
 endmodule
 
@@ -85,29 +85,29 @@ module \std::io::rising_edge  (
     (* src = "<compiler dir>/stdlib/io.spade:12,14" *)
     reg \old_value ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3382;
+    logic _e_3346;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3381;
+    logic _e_3345;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1028;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3394;
+    logic _e_3358;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3395;
+    logic _e_3359;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3393;
+    logic _e_3357;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic _e_1026;
     always @(posedge \clk ) begin
         \old_value  <= \value ;
     end
-    assign _e_3382 = {\old_value };
-    assign _e_3381 = ~_e_3382;
-    assign _e_1028 = _e_3381;
-    assign _e_3394 = {\value };
-    assign _e_3395 = {_e_1028};
-    assign _e_3393 = _e_3394 & _e_3395;
-    assign _e_1026 = _e_3393;
+    assign _e_3346 = {\old_value };
+    assign _e_3345 = ~_e_3346;
+    assign _e_1028 = _e_3345;
+    assign _e_3358 = {\value };
+    assign _e_3359 = {_e_1028};
+    assign _e_3357 = _e_3358 & _e_3359;
+    assign _e_1026 = _e_3357;
     assign output__ = _e_1026;
 endmodule
 
@@ -125,29 +125,29 @@ module \std::io::falling_edge  (
     (* src = "<compiler dir>/stdlib/io.spade:27,14" *)
     reg \old_value ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3408;
+    logic _e_3372;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3407;
+    logic _e_3371;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1035;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3420;
+    logic _e_3384;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3421;
+    logic _e_3385;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3419;
+    logic _e_3383;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic _e_1034;
     always @(posedge \clk ) begin
         \old_value  <= \value ;
     end
-    assign _e_3408 = {\value };
-    assign _e_3407 = ~_e_3408;
-    assign _e_1035 = _e_3407;
-    assign _e_3420 = {_e_1035};
-    assign _e_3421 = {\old_value };
-    assign _e_3419 = _e_3420 & _e_3421;
-    assign _e_1034 = _e_3419;
+    assign _e_3372 = {\value };
+    assign _e_3371 = ~_e_3372;
+    assign _e_1035 = _e_3371;
+    assign _e_3384 = {_e_1035};
+    assign _e_3385 = {\old_value };
+    assign _e_3383 = _e_3384 & _e_3385;
+    assign _e_1034 = _e_3383;
     assign output__ = _e_1034;
 endmodule
 
@@ -180,9 +180,9 @@ module \pmac::mac::mac  (
     logic \oe ;
     assign \oe  = oe_i;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3434;
+    logic _e_3398;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3433;
+    logic _e_3397;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1842;
     localparam[15:0] _e_1844 = 0;
@@ -191,18 +191,18 @@ module \pmac::mac::mac  (
     (* src = "src/mac.spade:12,14" *)
     reg[15:0] \product ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3446;
+    logic _e_3410;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3445;
+    logic _e_3409;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1850;
     localparam[7:0] _e_1852 = 0;
     (* src = "src/mac.spade:13,14" *)
     reg[7:0] \bias_reg ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3458;
+    logic _e_3422;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3457;
+    logic _e_3421;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1856;
     localparam[0:0] _e_1858 = 1;
@@ -217,16 +217,16 @@ module \pmac::mac::mac  (
     (* src = "src/mac.spade:17,25" *)
     logic[23:0] \term ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3470;
+    logic _e_3434;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3469;
+    logic _e_3433;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1871;
     localparam[23:0] _e_1873 = 0;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3482;
+    logic _e_3446;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3481;
+    logic _e_3445;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1875;
     (* src = "src/mac.spade:20,15" *)
@@ -240,9 +240,9 @@ module \pmac::mac::mac  (
     localparam[23:0] _e_1890 = 0;
     (* src = "src/mac.spade:25,15" *)
     logic[23:0] _e_1885;
-    assign _e_3434 = {\rst_n };
-    assign _e_3433 = ~_e_3434;
-    assign _e_1842 = _e_3433;
+    assign _e_3398 = {\rst_n };
+    assign _e_3397 = ~_e_3398;
+    assign _e_1842 = _e_3397;
     assign _e_1845 = $signed(\di_a ) * $signed(\di_b );
     always @(posedge \clk ) begin
         if (_e_1842) begin
@@ -252,9 +252,9 @@ module \pmac::mac::mac  (
             \product  <= _e_1845;
         end
     end
-    assign _e_3446 = {\rst_n };
-    assign _e_3445 = ~_e_3446;
-    assign _e_1850 = _e_3445;
+    assign _e_3410 = {\rst_n };
+    assign _e_3409 = ~_e_3410;
+    assign _e_1850 = _e_3409;
     always @(posedge \clk ) begin
         if (_e_1850) begin
             \bias_reg  <= _e_1852;
@@ -263,9 +263,9 @@ module \pmac::mac::mac  (
             \bias_reg  <= \bias ;
         end
     end
-    assign _e_3458 = {\rst_n };
-    assign _e_3457 = ~_e_3458;
-    assign _e_1856 = _e_3457;
+    assign _e_3422 = {\rst_n };
+    assign _e_3421 = ~_e_3422;
+    assign _e_1856 = _e_3421;
     always @(posedge \clk ) begin
         if (_e_1856) begin
             \en_n_reg  <= _e_1858;
@@ -278,12 +278,12 @@ module \pmac::mac::mac  (
     assign _e_1863 = {{ 16 { \bias_reg [7] }}, \bias_reg };
     assign \sum  = $signed(_e_1861) + $signed(_e_1863);
     assign \term  = \sum [23:0];
-    assign _e_3470 = {\rst_n };
-    assign _e_3469 = ~_e_3470;
-    assign _e_1871 = _e_3469;
-    assign _e_3482 = {\en_n_reg };
-    assign _e_3481 = ~_e_3482;
-    assign _e_1875 = _e_3481;
+    assign _e_3434 = {\rst_n };
+    assign _e_3433 = ~_e_3434;
+    assign _e_1871 = _e_3433;
+    assign _e_3446 = {\en_n_reg };
+    assign _e_3445 = ~_e_3446;
+    assign _e_1875 = _e_3445;
     assign _e_1879 = $signed(\acc ) + $signed(\term );
     assign _e_1878 = _e_1879[23:0];
     assign _e_1874 = _e_1875 ? _e_1878 : \acc ;
@@ -319,16 +319,16 @@ module \pmac::sipo::sipo  (
     logic[3:0] \sdi ;
     assign \sdi  = sdi_i;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3500;
+    logic _e_3464;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3499;
+    logic _e_3463;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1895;
     localparam[23:0] _e_1897 = 0;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3512;
+    logic _e_3476;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3511;
+    logic _e_3475;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1899;
     localparam[23:0] _e_1905 = 4;
@@ -338,24 +338,24 @@ module \pmac::sipo::sipo  (
     logic[23:0] \lhs ;
     logic[23:0] \rhs ;
     (* src = "<compiler dir>/core/ops.spade:419,34" *)
-    logic[23:0] _e_3525;
+    logic[23:0] _e_3489;
     logic[23:0] _e_1902;
     (* src = "src/sipo.spade:8,47" *)
     logic[23:0] _e_1898;
     (* src = "src/sipo.spade:8,14" *)
     reg[23:0] \rdr ;
-    assign _e_3500 = {\rst_n };
-    assign _e_3499 = ~_e_3500;
-    assign _e_1895 = _e_3499;
-    assign _e_3512 = {\en_n };
-    assign _e_3511 = ~_e_3512;
-    assign _e_1899 = _e_3511;
+    assign _e_3464 = {\rst_n };
+    assign _e_3463 = ~_e_3464;
+    assign _e_1895 = _e_3463;
+    assign _e_3476 = {\en_n };
+    assign _e_3475 = ~_e_3476;
+    assign _e_1899 = _e_3475;
     assign _e_1903 = \rdr  << _e_1905;
     assign _e_1906 = {20'b0, \sdi };
     assign \lhs  = _e_1903;
     assign \rhs  = _e_1906;
-    assign _e_3525 = \lhs  | \rhs ;
-    assign _e_1902 = _e_3525;
+    assign _e_3489 = \lhs  | \rhs ;
+    assign _e_1902 = _e_3489;
     assign _e_1898 = _e_1899 ? _e_1902 : \rdr ;
     always @(posedge \clk ) begin
         if (_e_1895) begin
@@ -384,16 +384,16 @@ module serial (
     logic[15:0] \rdr_mut ;
     assign rdr = \rdr_mut ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3536;
+    logic _e_3500;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3535;
+    logic _e_3499;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1914;
     localparam[7:0] _e_1916 = 0;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3548;
+    logic _e_3512;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3547;
+    logic _e_3511;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1918;
     (* src = "src/serial.spade:11,43" *)
@@ -401,28 +401,28 @@ module serial (
     (* src = "src/serial.spade:11,14" *)
     reg[7:0] \p_out_reg ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3560;
+    logic _e_3524;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3559;
+    logic _e_3523;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1926;
     localparam[15:0] _e_1928 = 0;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3572;
+    logic _e_3536;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3571;
+    logic _e_3535;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1930;
     (* src = "src/serial.spade:12,41" *)
     logic[15:0] _e_1929;
     (* src = "src/serial.spade:12,14" *)
     reg[15:0] \rdr_reg ;
-    assign _e_3536 = {\rst_n };
-    assign _e_3535 = ~_e_3536;
-    assign _e_1914 = _e_3535;
-    assign _e_3548 = {\en_n };
-    assign _e_3547 = ~_e_3548;
-    assign _e_1918 = _e_3547;
+    assign _e_3500 = {\rst_n };
+    assign _e_3499 = ~_e_3500;
+    assign _e_1914 = _e_3499;
+    assign _e_3512 = {\en_n };
+    assign _e_3511 = ~_e_3512;
+    assign _e_1918 = _e_3511;
     assign _e_1917 = _e_1918 ? \tdr  : \p_out_reg ;
     always @(posedge \clk ) begin
         if (_e_1914) begin
@@ -432,12 +432,12 @@ module serial (
             \p_out_reg  <= _e_1917;
         end
     end
-    assign _e_3560 = {\rst_n };
-    assign _e_3559 = ~_e_3560;
-    assign _e_1926 = _e_3559;
-    assign _e_3572 = {\en_n };
-    assign _e_3571 = ~_e_3572;
-    assign _e_1930 = _e_3571;
+    assign _e_3524 = {\rst_n };
+    assign _e_3523 = ~_e_3524;
+    assign _e_1926 = _e_3523;
+    assign _e_3536 = {\en_n };
+    assign _e_3535 = ~_e_3536;
+    assign _e_1930 = _e_3535;
     assign _e_1929 = _e_1930 ? \p_in  : \rdr_reg ;
     always @(posedge \clk ) begin
         if (_e_1926) begin
@@ -484,16 +484,16 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[2:0] \byte_sel ;
     assign \byte_sel  = byte_sel_i;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3596;
+    logic _e_3560;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3595;
+    logic _e_3559;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1945;
     localparam[95:0] _e_1947 = 96'd0;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3608;
+    logic _e_3572;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3607;
+    logic _e_3571;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_1949;
     (* src = "src/tdr_mux.spade:11,65" *)
@@ -508,7 +508,7 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[95:0] \lhs ;
     logic[95:0] \rhs ;
     (* src = "<compiler dir>/core/ops.spade:419,34" *)
-    logic[95:0] _e_3621;
+    logic[95:0] _e_3585;
     logic[95:0] _e_1954;
     (* src = "src/tdr_mux.spade:11,117" *)
     logic[23:0] _e_1965;
@@ -519,7 +519,7 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[95:0] lhs_n1;
     logic[95:0] rhs_n1;
     (* src = "<compiler dir>/core/ops.spade:419,34" *)
-    logic[95:0] _e_3633;
+    logic[95:0] _e_3597;
     logic[95:0] _e_1953;
     (* src = "src/tdr_mux.spade:11,146" *)
     logic[23:0] _e_1970;
@@ -530,7 +530,7 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[95:0] lhs_n2;
     logic[95:0] rhs_n2;
     (* src = "<compiler dir>/core/ops.spade:419,34" *)
-    logic[95:0] _e_3645;
+    logic[95:0] _e_3609;
     logic[95:0] _e_1952;
     (* src = "src/tdr_mux.spade:11,47" *)
     logic[95:0] _e_1948;
@@ -538,8 +538,8 @@ module \pmac::tdr_mux::tdr_mux  (
     reg[95:0] \tdr ;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[2:0] _e_1977;
-    localparam[2:0] _e_3266 = 0;
-    logic _e_3265;
+    localparam[2:0] _e_3233 = 0;
+    logic _e_3232;
     (* src = "src/tdr_mux.spade:12,40" *)
     logic[7:0] _e_1979;
     localparam[95:0] _e_1984 = 96'd8;
@@ -551,8 +551,8 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[15:0] _e_1978;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[2:0] _e_1985;
-    localparam[2:0] _e_3273 = 1;
-    logic _e_3272;
+    localparam[2:0] _e_3236 = 1;
+    logic _e_3235;
     localparam[95:0] _e_1990 = 96'd16;
     (* src = "src/tdr_mux.spade:12,82" *)
     logic[95:0] _e_1988;
@@ -567,8 +567,8 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[15:0] _e_1986;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[2:0] _e_1995;
-    localparam[2:0] _e_3278 = 2;
-    logic _e_3275;
+    localparam[2:0] _e_3239 = 2;
+    logic _e_3238;
     localparam[95:0] _e_2000 = 96'd32;
     (* src = "src/tdr_mux.spade:12,125" *)
     logic[95:0] _e_1998;
@@ -583,8 +583,8 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[15:0] _e_1996;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[2:0] _e_2005;
-    localparam[2:0] _e_3281 = 3;
-    logic _e_3280;
+    localparam[2:0] _e_3242 = 3;
+    logic _e_3241;
     localparam[95:0] _e_2010 = 96'd48;
     (* src = "src/tdr_mux.spade:12,168" *)
     logic[95:0] _e_2008;
@@ -599,8 +599,8 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[15:0] _e_2006;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[2:0] _e_2015;
-    localparam[2:0] _e_3286 = 4;
-    logic _e_3285;
+    localparam[2:0] _e_3249 = 4;
+    logic _e_3246;
     localparam[95:0] _e_2020 = 96'd64;
     (* src = "src/tdr_mux.spade:12,211" *)
     logic[95:0] _e_2018;
@@ -615,8 +615,8 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[15:0] _e_2016;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[2:0] _e_2025;
-    localparam[2:0] _e_3289 = 5;
-    logic _e_3288;
+    localparam[2:0] _e_3256 = 5;
+    logic _e_3255;
     localparam[95:0] _e_2030 = 96'd80;
     (* src = "src/tdr_mux.spade:12,254" *)
     logic[95:0] _e_2028;
@@ -631,50 +631,50 @@ module \pmac::tdr_mux::tdr_mux  (
     logic[15:0] _e_2026;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[2:0] \_ ;
-    localparam[0:0] _e_3291 = 1;
+    localparam[0:0] _e_3258 = 1;
     localparam[7:0] _e_2037 = 0;
     localparam[7:0] _e_2038 = 0;
     (* src = "src/tdr_mux.spade:12,290" *)
     logic[15:0] _e_2036;
     (* src = "src/tdr_mux.spade:12,18" *)
     logic[15:0] \result ;
-    assign _e_3596 = {\rst_n };
-    assign _e_3595 = ~_e_3596;
-    assign _e_1945 = _e_3595;
-    assign _e_3608 = {\load_n };
-    assign _e_3607 = ~_e_3608;
-    assign _e_1949 = _e_3607;
+    assign _e_3560 = {\rst_n };
+    assign _e_3559 = ~_e_3560;
+    assign _e_1945 = _e_3559;
+    assign _e_3572 = {\load_n };
+    assign _e_3571 = ~_e_3572;
+    assign _e_1949 = _e_3571;
     (* src = "src/tdr_mux.spade:11,65" *)
     
-    \std::conv::impl#14::as_uint[2088]  \as_uint_0 (.self_i(\r0 ), .output__(_e_1956));
+    \std::conv::impl#14::as_uint[2075]  \as_uint_0 (.self_i(\r0 ), .output__(_e_1956));
     assign _e_1955 = {72'b0, _e_1956};
     (* src = "src/tdr_mux.spade:11,88" *)
     
-    \std::conv::impl#14::as_uint[2088]  \as_uint_1 (.self_i(\r1 ), .output__(_e_1960));
+    \std::conv::impl#14::as_uint[2075]  \as_uint_1 (.self_i(\r1 ), .output__(_e_1960));
     assign _e_1959 = {72'b0, _e_1960};
     assign _e_1958 = _e_1959 << _e_1962;
     assign \lhs  = _e_1955;
     assign \rhs  = _e_1958;
-    assign _e_3621 = \lhs  | \rhs ;
-    assign _e_1954 = _e_3621;
+    assign _e_3585 = \lhs  | \rhs ;
+    assign _e_1954 = _e_3585;
     (* src = "src/tdr_mux.spade:11,117" *)
     
-    \std::conv::impl#14::as_uint[2088]  \as_uint_2 (.self_i(\r2 ), .output__(_e_1965));
+    \std::conv::impl#14::as_uint[2075]  \as_uint_2 (.self_i(\r2 ), .output__(_e_1965));
     assign _e_1964 = {72'b0, _e_1965};
     assign _e_1963 = _e_1964 << _e_1967;
     assign lhs_n1 = _e_1954;
     assign rhs_n1 = _e_1963;
-    assign _e_3633 = lhs_n1 | rhs_n1;
-    assign _e_1953 = _e_3633;
+    assign _e_3597 = lhs_n1 | rhs_n1;
+    assign _e_1953 = _e_3597;
     (* src = "src/tdr_mux.spade:11,146" *)
     
-    \std::conv::impl#14::as_uint[2088]  \as_uint_3 (.self_i(\r3 ), .output__(_e_1970));
+    \std::conv::impl#14::as_uint[2075]  \as_uint_3 (.self_i(\r3 ), .output__(_e_1970));
     assign _e_1969 = {72'b0, _e_1970};
     assign _e_1968 = _e_1969 << _e_1972;
     assign lhs_n2 = _e_1953;
     assign rhs_n2 = _e_1968;
-    assign _e_3645 = lhs_n2 | rhs_n2;
-    assign _e_1952 = _e_3645;
+    assign _e_3609 = lhs_n2 | rhs_n2;
+    assign _e_1952 = _e_3609;
     assign _e_1948 = _e_1949 ? _e_1952 : \tdr ;
     always @(posedge \clk ) begin
         if (_e_1945) begin
@@ -685,41 +685,41 @@ module \pmac::tdr_mux::tdr_mux  (
         end
     end
     
-    assign _e_3265 = _e_1977 == _e_3266;
+    assign _e_3232 = _e_1977 == _e_3233;
     assign _e_1979 = \tdr [7:0];
     assign _e_1982 = \tdr  >> _e_1984;
     assign _e_1981 = _e_1982[7:0];
     assign _e_1978 = {_e_1979, _e_1981};
     
-    assign _e_3272 = _e_1985 == _e_3273;
+    assign _e_3235 = _e_1985 == _e_3236;
     assign _e_1988 = \tdr  >> _e_1990;
     assign _e_1987 = _e_1988[7:0];
     assign _e_1992 = \tdr  >> _e_1994;
     assign _e_1991 = _e_1992[7:0];
     assign _e_1986 = {_e_1987, _e_1991};
     
-    assign _e_3275 = _e_1995 == _e_3278;
+    assign _e_3238 = _e_1995 == _e_3239;
     assign _e_1998 = \tdr  >> _e_2000;
     assign _e_1997 = _e_1998[7:0];
     assign _e_2002 = \tdr  >> _e_2004;
     assign _e_2001 = _e_2002[7:0];
     assign _e_1996 = {_e_1997, _e_2001};
     
-    assign _e_3280 = _e_2005 == _e_3281;
+    assign _e_3241 = _e_2005 == _e_3242;
     assign _e_2008 = \tdr  >> _e_2010;
     assign _e_2007 = _e_2008[7:0];
     assign _e_2012 = \tdr  >> _e_2014;
     assign _e_2011 = _e_2012[7:0];
     assign _e_2006 = {_e_2007, _e_2011};
     
-    assign _e_3285 = _e_2015 == _e_3286;
+    assign _e_3246 = _e_2015 == _e_3249;
     assign _e_2018 = \tdr  >> _e_2020;
     assign _e_2017 = _e_2018[7:0];
     assign _e_2022 = \tdr  >> _e_2024;
     assign _e_2021 = _e_2022[7:0];
     assign _e_2016 = {_e_2017, _e_2021};
     
-    assign _e_3288 = _e_2025 == _e_3289;
+    assign _e_3255 = _e_2025 == _e_3256;
     assign _e_2028 = \tdr  >> _e_2030;
     assign _e_2027 = _e_2028[7:0];
     assign _e_2032 = \tdr  >> _e_2034;
@@ -728,7 +728,7 @@ module \pmac::tdr_mux::tdr_mux  (
     
     assign _e_2036 = {_e_2037, _e_2038};
     always_comb begin
-        priority casez ({_e_3265, _e_3272, _e_3275, _e_3280, _e_3285, _e_3288, _e_3291})
+        priority casez ({_e_3232, _e_3235, _e_3238, _e_3241, _e_3246, _e_3255, _e_3258})
             7'b1??????: \result  = _e_1978;
             7'b01?????: \result  = _e_1986;
             7'b001????: \result  = _e_1996;
@@ -764,9 +764,9 @@ module \pmac::controller::controller  (
     logic \rst_n ;
     assign \rst_n  = rst_n_i;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3656;
+    logic _e_3620;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3655;
+    logic _e_3619;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_2044;
     localparam[7:0] _e_2046 = 0;
@@ -780,9 +780,9 @@ module \pmac::controller::controller  (
     (* src = "src/controller.spade:9,29" *)
     logic[1:0] \cmd_bits ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3674;
+    logic _e_3638;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3673;
+    logic _e_3637;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic _e_2060;
     localparam[3:0] _e_2062 = 0;
@@ -793,11 +793,11 @@ module \pmac::controller::controller  (
     (* src = "<compiler dir>/core/ops.spade:58,9" *)
     logic _e_2068;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3698;
+    logic _e_3662;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3699;
+    logic _e_3663;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3697;
+    logic _e_3661;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic _e_2064;
     localparam[3:0] _e_2072 = 0;
@@ -820,9 +820,9 @@ module \pmac::controller::controller  (
     (* src = "<compiler dir>/core/ops.spade:500,9" *)
     logic _e_2085;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3724;
+    logic _e_3688;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3723;
+    logic _e_3687;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic \sipo_en_n ;
     localparam[3:0] _e_2093 = 7;
@@ -832,17 +832,17 @@ module \pmac::controller::controller  (
     (* src = "<compiler dir>/core/ops.spade:53,9" *)
     logic _e_2094;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3748;
+    logic _e_3712;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3749;
+    logic _e_3713;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3747;
+    logic _e_3711;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic _e_2090;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3762;
+    logic _e_3726;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3761;
+    logic _e_3725;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic \mac_en_n ;
     localparam[3:0] _e_2101 = 7;
@@ -852,11 +852,11 @@ module \pmac::controller::controller  (
     (* src = "<compiler dir>/core/ops.spade:53,9" *)
     logic _e_2102;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3786;
+    logic _e_3750;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3787;
+    logic _e_3751;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3785;
+    logic _e_3749;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic \clr ;
     localparam[3:0] _e_2110 = 7;
@@ -866,17 +866,17 @@ module \pmac::controller::controller  (
     (* src = "<compiler dir>/core/ops.spade:53,9" *)
     logic _e_2111;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3812;
+    logic _e_3776;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3813;
+    logic _e_3777;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3811;
+    logic _e_3775;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic _e_2107;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3826;
+    logic _e_3790;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3825;
+    logic _e_3789;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
     logic \tdr_load_n ;
     localparam[3:0] _e_2118 = 8;
@@ -886,11 +886,11 @@ module \pmac::controller::controller  (
     (* src = "<compiler dir>/core/ops.spade:505,9" *)
     logic _e_2119;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3850;
+    logic _e_3814;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3851;
+    logic _e_3815;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3849;
+    logic _e_3813;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic \out_mode ;
     localparam[3:0] _e_2126 = 8;
@@ -900,9 +900,9 @@ module \pmac::controller::controller  (
     logic[2:0] \byte_sel ;
     (* src = "src/controller.spade:22,5" *)
     logic[7:0] _e_2128;
-    assign _e_3656 = {\rst_n };
-    assign _e_3655 = ~_e_3656;
-    assign _e_2044 = _e_3655;
+    assign _e_3620 = {\rst_n };
+    assign _e_3619 = ~_e_3620;
+    assign _e_2044 = _e_3619;
     assign _e_2048 = \cycle  == _e_2050;
     assign _e_2047 = _e_2048 ? \ui_in  : \cmd ;
     always @(posedge \clk ) begin
@@ -914,15 +914,15 @@ module \pmac::controller::controller  (
         end
     end
     assign \cmd_bits  = \cmd [1:0];
-    assign _e_3674 = {\rst_n };
-    assign _e_3673 = ~_e_3674;
-    assign _e_2060 = _e_3673;
+    assign _e_3638 = {\rst_n };
+    assign _e_3637 = ~_e_3638;
+    assign _e_2060 = _e_3637;
     assign _e_2065 = \cycle  == _e_2067;
     assign _e_2068 = \cmd_bits  != _e_2070;
-    assign _e_3698 = {_e_2065};
-    assign _e_3699 = {_e_2068};
-    assign _e_3697 = _e_3698 & _e_3699;
-    assign _e_2064 = _e_3697;
+    assign _e_3662 = {_e_2065};
+    assign _e_3663 = {_e_2068};
+    assign _e_3661 = _e_3662 & _e_3663;
+    assign _e_2064 = _e_3661;
     assign _e_2074 = \cycle  == _e_2076;
     assign _e_2081 = \cycle  + _e_2083;
     assign _e_2080 = _e_2081[3:0];
@@ -937,39 +937,39 @@ module \pmac::controller::controller  (
         end
     end
     assign _e_2085 = \cycle  < _e_2087;
-    assign _e_3724 = {_e_2085};
-    assign _e_3723 = ~_e_3724;
-    assign \sipo_en_n  = _e_3723;
+    assign _e_3688 = {_e_2085};
+    assign _e_3687 = ~_e_3688;
+    assign \sipo_en_n  = _e_3687;
     assign _e_2091 = \cycle  == _e_2093;
     assign _e_2094 = \cmd_bits  == _e_2096;
-    assign _e_3748 = {_e_2091};
-    assign _e_3749 = {_e_2094};
-    assign _e_3747 = _e_3748 & _e_3749;
-    assign _e_2090 = _e_3747;
-    assign _e_3762 = {_e_2090};
-    assign _e_3761 = ~_e_3762;
-    assign \mac_en_n  = _e_3761;
+    assign _e_3712 = {_e_2091};
+    assign _e_3713 = {_e_2094};
+    assign _e_3711 = _e_3712 & _e_3713;
+    assign _e_2090 = _e_3711;
+    assign _e_3726 = {_e_2090};
+    assign _e_3725 = ~_e_3726;
+    assign \mac_en_n  = _e_3725;
     assign _e_2099 = \cycle  == _e_2101;
     assign _e_2102 = \cmd_bits  == _e_2104;
-    assign _e_3786 = {_e_2099};
-    assign _e_3787 = {_e_2102};
-    assign _e_3785 = _e_3786 & _e_3787;
-    assign \clr  = _e_3785;
+    assign _e_3750 = {_e_2099};
+    assign _e_3751 = {_e_2102};
+    assign _e_3749 = _e_3750 & _e_3751;
+    assign \clr  = _e_3749;
     assign _e_2108 = \cycle  == _e_2110;
     assign _e_2111 = \cmd_bits  == _e_2113;
-    assign _e_3812 = {_e_2108};
-    assign _e_3813 = {_e_2111};
-    assign _e_3811 = _e_3812 & _e_3813;
-    assign _e_2107 = _e_3811;
-    assign _e_3826 = {_e_2107};
-    assign _e_3825 = ~_e_3826;
-    assign \tdr_load_n  = _e_3825;
+    assign _e_3776 = {_e_2108};
+    assign _e_3777 = {_e_2111};
+    assign _e_3775 = _e_3776 & _e_3777;
+    assign _e_2107 = _e_3775;
+    assign _e_3790 = {_e_2107};
+    assign _e_3789 = ~_e_3790;
+    assign \tdr_load_n  = _e_3789;
     assign _e_2116 = \cycle  >= _e_2118;
     assign _e_2119 = \cycle  <= _e_2121;
-    assign _e_3850 = {_e_2116};
-    assign _e_3851 = {_e_2119};
-    assign _e_3849 = _e_3850 & _e_3851;
-    assign \out_mode  = _e_3849;
+    assign _e_3814 = {_e_2116};
+    assign _e_3815 = {_e_2119};
+    assign _e_3813 = _e_3814 & _e_3815;
+    assign \out_mode  = _e_3813;
     assign _e_2124 = \cycle  - _e_2126;
     assign \byte_sel  = _e_2124[2:0];
     assign _e_2128 = {\sipo_en_n , \mac_en_n , \clr , \tdr_load_n , \out_mode , \byte_sel };
@@ -979,86 +979,47 @@ endmodule
 
 module \pmac::op_select::op_select  (
         input[23:0] rdr_i,
-        input[7:0] cmd_i,
-        output[25:0] output__
+        output[23:0] output__
     );
     `COCOTB_CODE( pmac::op_select::op_select )
     logic[23:0] \rdr ;
     assign \rdr  = rdr_i;
-    logic[7:0] \cmd ;
-    assign \cmd  = cmd_i;
     localparam[23:0] _e_2139 = 16;
-    (* src = "src/op_select.spade:4,28" *)
+    (* src = "src/op_select.spade:2,28" *)
     logic[23:0] _e_2137;
-    (* src = "src/op_select.spade:4,22" *)
+    (* src = "src/op_select.spade:2,22" *)
     logic[7:0] \a ;
     localparam[23:0] _e_2144 = 8;
-    (* src = "src/op_select.spade:5,28" *)
+    (* src = "src/op_select.spade:3,28" *)
     logic[23:0] _e_2142;
-    (* src = "src/op_select.spade:5,22" *)
+    (* src = "src/op_select.spade:3,22" *)
     logic[7:0] \b ;
-    (* src = "src/op_select.spade:6,22" *)
+    (* src = "src/op_select.spade:4,22" *)
     logic[7:0] \c ;
-    (* src = "src/op_select.spade:7,29" *)
-    logic[1:0] \cmd_bits ;
-    localparam[1:0] _e_2155 = 0;
-    (* src = "<compiler dir>/core/ops.spade:53,9" *)
-    logic _e_2153;
-    (* src = "src/op_select.spade:11,42" *)
-    logic[1:0] _e_2157;
-    localparam[1:0] _e_2161 = 1;
-    (* src = "<compiler dir>/core/ops.spade:53,9" *)
-    logic _e_2159;
-    (* src = "src/op_select.spade:11,79" *)
-    logic[1:0] _e_2163;
-    localparam[1:0] _e_2167 = 2;
-    (* src = "<compiler dir>/core/ops.spade:53,9" *)
-    logic _e_2165;
-    (* src = "src/op_select.spade:11,117" *)
-    logic[1:0] _e_2169;
-    (* src = "src/op_select.spade:11,136" *)
-    logic[1:0] _e_2171;
-    (* src = "src/op_select.spade:11,96" *)
-    logic[1:0] _e_2164;
-    (* src = "src/op_select.spade:11,58" *)
-    logic[1:0] _e_2158;
-    (* src = "src/op_select.spade:11,21" *)
-    logic[1:0] \mode ;
-    (* src = "src/op_select.spade:15,6" *)
-    logic[7:0] _e_2174;
-    (* src = "src/op_select.spade:15,18" *)
-    logic[7:0] _e_2176;
-    (* src = "src/op_select.spade:15,30" *)
-    logic[7:0] _e_2178;
-    (* src = "src/op_select.spade:15,5" *)
-    logic[25:0] _e_2173;
+    (* src = "src/op_select.spade:6,6" *)
+    logic[7:0] _e_2150;
+    (* src = "src/op_select.spade:6,18" *)
+    logic[7:0] _e_2152;
+    (* src = "src/op_select.spade:6,30" *)
+    logic[7:0] _e_2154;
+    (* src = "src/op_select.spade:6,5" *)
+    logic[23:0] _e_2149;
     assign _e_2137 = \rdr  >> _e_2139;
     assign \a  = _e_2137[7:0];
     assign _e_2142 = \rdr  >> _e_2144;
     assign \b  = _e_2142[7:0];
     assign \c  = \rdr [7:0];
-    assign \cmd_bits  = \cmd [1:0];
-    assign _e_2153 = \cmd_bits  == _e_2155;
-    assign _e_2157 = {2'd3};
-    assign _e_2159 = \cmd_bits  == _e_2161;
-    assign _e_2163 = {2'd0};
-    assign _e_2165 = \cmd_bits  == _e_2167;
-    assign _e_2169 = {2'd1};
-    assign _e_2171 = {2'd2};
-    assign _e_2164 = _e_2165 ? _e_2169 : _e_2171;
-    assign _e_2158 = _e_2159 ? _e_2163 : _e_2164;
-    assign \mode  = _e_2153 ? _e_2157 : _e_2158;
-    (* src = "src/op_select.spade:15,6" *)
+    (* src = "src/op_select.spade:6,6" *)
     
-    \std::conv::impl#15::as_int[2099]  \as_int_0 (.self_i(\a ), .output__(_e_2174));
-    (* src = "src/op_select.spade:15,18" *)
+    \std::conv::impl#15::as_int[2072]  \as_int_0 (.self_i(\a ), .output__(_e_2150));
+    (* src = "src/op_select.spade:6,18" *)
     
-    \std::conv::impl#15::as_int[2099]  \as_int_1 (.self_i(\b ), .output__(_e_2176));
-    (* src = "src/op_select.spade:15,30" *)
+    \std::conv::impl#15::as_int[2072]  \as_int_1 (.self_i(\b ), .output__(_e_2152));
+    (* src = "src/op_select.spade:6,30" *)
     
-    \std::conv::impl#15::as_int[2099]  \as_int_2 (.self_i(\c ), .output__(_e_2178));
-    assign _e_2173 = {_e_2174, _e_2176, _e_2178, \mode };
-    assign output__ = _e_2173;
+    \std::conv::impl#15::as_int[2072]  \as_int_2 (.self_i(\c ), .output__(_e_2154));
+    assign _e_2149 = {_e_2150, _e_2152, _e_2154};
+    assign output__ = _e_2149;
 endmodule
 
 
@@ -1069,12 +1030,12 @@ module \pmac::dir_switch::dir_switch  (
     `COCOTB_CODE( pmac::dir_switch::dir_switch )
     logic \out_mode ;
     assign \out_mode  = out_mode_i;
-    localparam[7:0] _e_2185 = 255;
-    localparam[7:0] _e_2187 = 0;
+    localparam[7:0] _e_2160 = 255;
+    localparam[7:0] _e_2162 = 0;
     (* src = "src/dir_switch.spade:2,5" *)
-    logic[7:0] _e_2182;
-    assign _e_2182 = \out_mode  ? _e_2185 : _e_2187;
-    assign output__ = _e_2182;
+    logic[7:0] _e_2157;
+    assign _e_2157 = \out_mode  ? _e_2160 : _e_2162;
+    assign output__ = _e_2157;
 endmodule
 
 
@@ -1095,292 +1056,276 @@ module tt_um_pmac (
     assign uio_out = \uio_out_mut ;
     logic[7:0] \uio_oe_mut ;
     assign uio_oe = \uio_oe_mut ;
-    (* src = "src/main.spade:26,9" *)
-    logic[7:0] _e_2189;
-    (* src = "src/main.spade:25,9" *)
+    (* src = "src/main.spade:24,9" *)
+    logic[7:0] _e_2164;
+    (* src = "src/main.spade:23,9" *)
     logic \sipo_en_n ;
-    (* src = "src/main.spade:25,9" *)
+    (* src = "src/main.spade:23,9" *)
     logic \mac_en_n ;
-    (* src = "src/main.spade:25,9" *)
+    (* src = "src/main.spade:23,9" *)
     logic \clr ;
-    (* src = "src/main.spade:25,9" *)
+    (* src = "src/main.spade:23,9" *)
     logic \tdr_load_n ;
-    (* src = "src/main.spade:25,9" *)
+    (* src = "src/main.spade:23,9" *)
     logic \out_mode ;
-    (* src = "src/main.spade:25,9" *)
+    (* src = "src/main.spade:23,9" *)
     logic[2:0] \byte_sel ;
-    logic[15:0] _e_2202;
-    localparam[15:0] _e_2204 = 8;
-    (* src = "src/main.spade:30,26" *)
-    logic[15:0] _e_2201;
-    logic[15:0] _e_2205;
+    logic[15:0] _e_2177;
+    localparam[15:0] _e_2179 = 8;
+    (* src = "src/main.spade:28,26" *)
+    logic[15:0] _e_2176;
+    logic[15:0] _e_2180;
     logic[15:0] \lhs ;
     logic[15:0] \rhs ;
     (* src = "<compiler dir>/core/ops.spade:419,34" *)
-    logic[15:0] _e_3883;
+    logic[15:0] _e_3829;
     logic[15:0] \pins ;
-    (* src = "src/main.spade:31,23" *)
+    (* src = "src/main.spade:29,23" *)
     logic[3:0] \n0 ;
-    localparam[15:0] _e_2214 = 4;
-    (* src = "src/main.spade:32,29" *)
-    logic[15:0] _e_2212;
-    (* src = "src/main.spade:32,23" *)
+    localparam[15:0] _e_2189 = 4;
+    (* src = "src/main.spade:30,29" *)
+    logic[15:0] _e_2187;
+    (* src = "src/main.spade:30,23" *)
     logic[3:0] \n1 ;
-    localparam[15:0] _e_2219 = 8;
-    (* src = "src/main.spade:33,29" *)
-    logic[15:0] _e_2217;
-    (* src = "src/main.spade:33,23" *)
+    localparam[15:0] _e_2194 = 8;
+    (* src = "src/main.spade:31,29" *)
+    logic[15:0] _e_2192;
+    (* src = "src/main.spade:31,23" *)
     logic[3:0] \n2 ;
-    localparam[15:0] _e_2224 = 12;
-    (* src = "src/main.spade:34,29" *)
-    logic[15:0] _e_2222;
-    (* src = "src/main.spade:34,23" *)
+    localparam[15:0] _e_2199 = 12;
+    (* src = "src/main.spade:32,29" *)
+    logic[15:0] _e_2197;
+    (* src = "src/main.spade:32,23" *)
     logic[3:0] \n3 ;
-    (* src = "src/main.spade:37,16" *)
+    (* src = "src/main.spade:35,16" *)
     logic[23:0] \rdr0 ;
-    (* src = "src/main.spade:38,16" *)
+    (* src = "src/main.spade:36,16" *)
     logic[23:0] \rdr1 ;
-    (* src = "src/main.spade:39,16" *)
+    (* src = "src/main.spade:37,16" *)
     logic[23:0] \rdr2 ;
-    (* src = "src/main.spade:40,16" *)
+    (* src = "src/main.spade:38,16" *)
     logic[23:0] \rdr3 ;
-    localparam[7:0] _e_2252 = 0;
-    (* src = "src/main.spade:43,29" *)
-    logic[25:0] _e_2250;
-    (* src = "src/main.spade:43,9" *)
+    (* src = "src/main.spade:41,24" *)
+    logic[23:0] _e_2225;
+    (* src = "src/main.spade:41,9" *)
     logic[7:0] \a0 ;
-    (* src = "src/main.spade:43,9" *)
+    (* src = "src/main.spade:41,9" *)
     logic[7:0] \b0 ;
-    (* src = "src/main.spade:43,9" *)
+    (* src = "src/main.spade:41,9" *)
     logic[7:0] \c0 ;
-    (* src = "src/main.spade:43,9" *)
-    logic[1:0] \_m0 ;
-    localparam[7:0] _e_2260 = 0;
-    (* src = "src/main.spade:44,29" *)
-    logic[25:0] _e_2258;
-    (* src = "src/main.spade:44,9" *)
+    (* src = "src/main.spade:42,24" *)
+    logic[23:0] _e_2231;
+    (* src = "src/main.spade:42,9" *)
     logic[7:0] \a1 ;
-    (* src = "src/main.spade:44,9" *)
+    (* src = "src/main.spade:42,9" *)
     logic[7:0] \b1 ;
-    (* src = "src/main.spade:44,9" *)
+    (* src = "src/main.spade:42,9" *)
     logic[7:0] \c1 ;
-    (* src = "src/main.spade:44,9" *)
-    logic[1:0] \_m1 ;
-    localparam[7:0] _e_2268 = 0;
-    (* src = "src/main.spade:45,29" *)
-    logic[25:0] _e_2266;
-    (* src = "src/main.spade:45,9" *)
+    (* src = "src/main.spade:43,24" *)
+    logic[23:0] _e_2237;
+    (* src = "src/main.spade:43,9" *)
     logic[7:0] \a2 ;
-    (* src = "src/main.spade:45,9" *)
+    (* src = "src/main.spade:43,9" *)
     logic[7:0] \b2 ;
-    (* src = "src/main.spade:45,9" *)
+    (* src = "src/main.spade:43,9" *)
     logic[7:0] \c2 ;
-    (* src = "src/main.spade:45,9" *)
-    logic[1:0] \_m2 ;
-    localparam[7:0] _e_2276 = 0;
-    (* src = "src/main.spade:46,29" *)
-    logic[25:0] _e_2274;
-    (* src = "src/main.spade:46,9" *)
+    (* src = "src/main.spade:44,24" *)
+    logic[23:0] _e_2243;
+    (* src = "src/main.spade:44,9" *)
     logic[7:0] \a3 ;
-    (* src = "src/main.spade:46,9" *)
+    (* src = "src/main.spade:44,9" *)
     logic[7:0] \b3 ;
-    (* src = "src/main.spade:46,9" *)
+    (* src = "src/main.spade:44,9" *)
     logic[7:0] \c3 ;
-    (* src = "src/main.spade:46,9" *)
-    logic[1:0] \_m3 ;
     (* src = "<compiler dir>/core/ops.spade:301,29" *)
-    logic _e_3894;
+    logic _e_3840;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_3893;
+    logic _e_3839;
     (* src = "<compiler dir>/core/ops.spade:301,9" *)
-    logic _e_2284;
+    logic _e_2251;
     (* src = "<compiler dir>/core/ops.spade:343,29" *)
-    logic _e_3906;
+    logic _e_3852;
     (* src = "<compiler dir>/core/ops.spade:343,37" *)
-    logic _e_3907;
+    logic _e_3853;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
-    logic _e_3905;
+    logic _e_3851;
     (* src = "<compiler dir>/core/ops.spade:343,9" *)
     logic \mac_rst_n ;
-    (* src = "src/main.spade:53,28" *)
-    logic[23:0] _e_3267;
-    (* src = "src/main.spade:53,28" *)
-    logic[23:0] _e_3268_mut;
-    (* src = "src/main.spade:53,28" *)
-    logic[23:0] _e_2287;
-    (* src = "src/main.spade:53,28" *)
-    logic[23:0] _e_2287_mut;
-    (* src = "src/main.spade:53,9" *)
+    (* src = "src/main.spade:50,28" *)
+    logic[23:0] _e_3243;
+    (* src = "src/main.spade:50,28" *)
+    logic[23:0] _e_3244_mut;
+    (* src = "src/main.spade:50,28" *)
+    logic[23:0] _e_2254;
+    (* src = "src/main.spade:50,28" *)
+    logic[23:0] _e_2254_mut;
+    (* src = "src/main.spade:50,9" *)
     logic[23:0] \acc0 ;
-    (* src = "src/main.spade:53,9" *)
+    (* src = "src/main.spade:50,9" *)
     logic[23:0] \acc0_inv_mut ;
-    (* src = "src/main.spade:54,28" *)
-    logic[23:0] _e_3269;
-    (* src = "src/main.spade:54,28" *)
-    logic[23:0] _e_3270_mut;
-    (* src = "src/main.spade:54,28" *)
-    logic[23:0] _e_2291;
-    (* src = "src/main.spade:54,28" *)
-    logic[23:0] _e_2291_mut;
-    (* src = "src/main.spade:54,9" *)
+    (* src = "src/main.spade:51,28" *)
+    logic[23:0] _e_3247;
+    (* src = "src/main.spade:51,28" *)
+    logic[23:0] _e_3248_mut;
+    (* src = "src/main.spade:51,28" *)
+    logic[23:0] _e_2258;
+    (* src = "src/main.spade:51,28" *)
+    logic[23:0] _e_2258_mut;
+    (* src = "src/main.spade:51,9" *)
     logic[23:0] \acc1 ;
-    (* src = "src/main.spade:54,9" *)
+    (* src = "src/main.spade:51,9" *)
     logic[23:0] \acc1_inv_mut ;
-    (* src = "src/main.spade:55,28" *)
-    logic[23:0] _e_3276;
-    (* src = "src/main.spade:55,28" *)
-    logic[23:0] _e_3277_mut;
-    (* src = "src/main.spade:55,28" *)
-    logic[23:0] _e_2295;
-    (* src = "src/main.spade:55,28" *)
-    logic[23:0] _e_2295_mut;
-    (* src = "src/main.spade:55,9" *)
+    (* src = "src/main.spade:52,28" *)
+    logic[23:0] _e_3250;
+    (* src = "src/main.spade:52,28" *)
+    logic[23:0] _e_3251_mut;
+    (* src = "src/main.spade:52,28" *)
+    logic[23:0] _e_2262;
+    (* src = "src/main.spade:52,28" *)
+    logic[23:0] _e_2262_mut;
+    (* src = "src/main.spade:52,9" *)
     logic[23:0] \acc2 ;
-    (* src = "src/main.spade:55,9" *)
+    (* src = "src/main.spade:52,9" *)
     logic[23:0] \acc2_inv_mut ;
-    (* src = "src/main.spade:56,28" *)
-    logic[23:0] _e_3282;
-    (* src = "src/main.spade:56,28" *)
-    logic[23:0] _e_3283_mut;
-    (* src = "src/main.spade:56,28" *)
-    logic[23:0] _e_2299;
-    (* src = "src/main.spade:56,28" *)
-    logic[23:0] _e_2299_mut;
-    (* src = "src/main.spade:56,9" *)
+    (* src = "src/main.spade:53,28" *)
+    logic[23:0] _e_3252;
+    (* src = "src/main.spade:53,28" *)
+    logic[23:0] _e_3253_mut;
+    (* src = "src/main.spade:53,28" *)
+    logic[23:0] _e_2266;
+    (* src = "src/main.spade:53,28" *)
+    logic[23:0] _e_2266_mut;
+    (* src = "src/main.spade:53,9" *)
     logic[23:0] \acc3 ;
-    (* src = "src/main.spade:56,9" *)
+    (* src = "src/main.spade:53,9" *)
     logic[23:0] \acc3_inv_mut ;
-    localparam[0:0] _e_2311 = 1;
-    localparam[0:0] _e_2321 = 1;
-    localparam[0:0] _e_2331 = 1;
-    localparam[0:0] _e_2341 = 1;
-    (* src = "src/main.spade:63,20" *)
-    logic[15:0] _e_2343;
-    (* src = "src/main.spade:63,9" *)
+    localparam[0:0] _e_2278 = 1;
+    localparam[0:0] _e_2288 = 1;
+    localparam[0:0] _e_2298 = 1;
+    localparam[0:0] _e_2308 = 1;
+    (* src = "src/main.spade:60,20" *)
+    logic[15:0] _e_2310;
+    (* src = "src/main.spade:60,9" *)
     logic[7:0] \lo ;
-    (* src = "src/main.spade:63,9" *)
+    (* src = "src/main.spade:60,9" *)
     logic[7:0] \hi ;
-    (* src = "src/main.spade:67,18" *)
-    logic[7:0] _e_2362;
-    (* src = "src/main.spade:26,9" *)
+    (* src = "src/main.spade:64,18" *)
+    logic[7:0] _e_2329;
+    (* src = "src/main.spade:24,9" *)
     
-    \pmac::controller::controller  \controller_0 (.ui_in_i(\ui_in ), .clk_i(\clk ), .rst_n_i(\rst_n ), .output__(_e_2189));
-    assign \sipo_en_n  = _e_2189[7];
-    assign \mac_en_n  = _e_2189[6];
-    assign \clr  = _e_2189[5];
-    assign \tdr_load_n  = _e_2189[4];
-    assign \out_mode  = _e_2189[3];
-    assign \byte_sel  = _e_2189[2:0];
-    assign _e_2202 = {8'b0, \uio_in };
-    assign _e_2201 = _e_2202 << _e_2204;
-    assign _e_2205 = {8'b0, \ui_in };
-    assign \lhs  = _e_2201;
-    assign \rhs  = _e_2205;
-    assign _e_3883 = \lhs  | \rhs ;
-    assign \pins  = _e_3883;
+    \pmac::controller::controller  \controller_0 (.ui_in_i(\ui_in ), .clk_i(\clk ), .rst_n_i(\rst_n ), .output__(_e_2164));
+    assign \sipo_en_n  = _e_2164[7];
+    assign \mac_en_n  = _e_2164[6];
+    assign \clr  = _e_2164[5];
+    assign \tdr_load_n  = _e_2164[4];
+    assign \out_mode  = _e_2164[3];
+    assign \byte_sel  = _e_2164[2:0];
+    assign _e_2177 = {8'b0, \uio_in };
+    assign _e_2176 = _e_2177 << _e_2179;
+    assign _e_2180 = {8'b0, \ui_in };
+    assign \lhs  = _e_2176;
+    assign \rhs  = _e_2180;
+    assign _e_3829 = \lhs  | \rhs ;
+    assign \pins  = _e_3829;
     assign \n0  = \pins [3:0];
-    assign _e_2212 = \pins  >> _e_2214;
-    assign \n1  = _e_2212[3:0];
-    assign _e_2217 = \pins  >> _e_2219;
-    assign \n2  = _e_2217[3:0];
-    assign _e_2222 = \pins  >> _e_2224;
-    assign \n3  = _e_2222[3:0];
-    (* src = "src/main.spade:37,16" *)
+    assign _e_2187 = \pins  >> _e_2189;
+    assign \n1  = _e_2187[3:0];
+    assign _e_2192 = \pins  >> _e_2194;
+    assign \n2  = _e_2192[3:0];
+    assign _e_2197 = \pins  >> _e_2199;
+    assign \n3  = _e_2197[3:0];
+    (* src = "src/main.spade:35,16" *)
     
     \pmac::sipo::sipo  \sipo_0 (.clk_i(\clk ), .rst_n_i(\rst_n ), .en_n_i(\sipo_en_n ), .sdi_i(\n0 ), .output__(\rdr0 ));
-    (* src = "src/main.spade:38,16" *)
+    (* src = "src/main.spade:36,16" *)
     
     \pmac::sipo::sipo  \sipo_1 (.clk_i(\clk ), .rst_n_i(\rst_n ), .en_n_i(\sipo_en_n ), .sdi_i(\n1 ), .output__(\rdr1 ));
-    (* src = "src/main.spade:39,16" *)
+    (* src = "src/main.spade:37,16" *)
     
     \pmac::sipo::sipo  \sipo_2 (.clk_i(\clk ), .rst_n_i(\rst_n ), .en_n_i(\sipo_en_n ), .sdi_i(\n2 ), .output__(\rdr2 ));
-    (* src = "src/main.spade:40,16" *)
+    (* src = "src/main.spade:38,16" *)
     
     \pmac::sipo::sipo  \sipo_3 (.clk_i(\clk ), .rst_n_i(\rst_n ), .en_n_i(\sipo_en_n ), .sdi_i(\n3 ), .output__(\rdr3 ));
-    (* src = "src/main.spade:43,29" *)
+    (* src = "src/main.spade:41,24" *)
     
-    \pmac::op_select::op_select  \op_select_0 (.rdr_i(\rdr0 ), .cmd_i(_e_2252), .output__(_e_2250));
-    assign \a0  = _e_2250[25:18];
-    assign \b0  = _e_2250[17:10];
-    assign \c0  = _e_2250[9:2];
-    assign \_m0  = _e_2250[1:0];
-    (* src = "src/main.spade:44,29" *)
+    \pmac::op_select::op_select  \op_select_0 (.rdr_i(\rdr0 ), .output__(_e_2225));
+    assign \a0  = _e_2225[23:16];
+    assign \b0  = _e_2225[15:8];
+    assign \c0  = _e_2225[7:0];
+    (* src = "src/main.spade:42,24" *)
     
-    \pmac::op_select::op_select  \op_select_1 (.rdr_i(\rdr1 ), .cmd_i(_e_2260), .output__(_e_2258));
-    assign \a1  = _e_2258[25:18];
-    assign \b1  = _e_2258[17:10];
-    assign \c1  = _e_2258[9:2];
-    assign \_m1  = _e_2258[1:0];
-    (* src = "src/main.spade:45,29" *)
+    \pmac::op_select::op_select  \op_select_1 (.rdr_i(\rdr1 ), .output__(_e_2231));
+    assign \a1  = _e_2231[23:16];
+    assign \b1  = _e_2231[15:8];
+    assign \c1  = _e_2231[7:0];
+    (* src = "src/main.spade:43,24" *)
     
-    \pmac::op_select::op_select  \op_select_2 (.rdr_i(\rdr2 ), .cmd_i(_e_2268), .output__(_e_2266));
-    assign \a2  = _e_2266[25:18];
-    assign \b2  = _e_2266[17:10];
-    assign \c2  = _e_2266[9:2];
-    assign \_m2  = _e_2266[1:0];
-    (* src = "src/main.spade:46,29" *)
+    \pmac::op_select::op_select  \op_select_2 (.rdr_i(\rdr2 ), .output__(_e_2237));
+    assign \a2  = _e_2237[23:16];
+    assign \b2  = _e_2237[15:8];
+    assign \c2  = _e_2237[7:0];
+    (* src = "src/main.spade:44,24" *)
     
-    \pmac::op_select::op_select  \op_select_3 (.rdr_i(\rdr3 ), .cmd_i(_e_2276), .output__(_e_2274));
-    assign \a3  = _e_2274[25:18];
-    assign \b3  = _e_2274[17:10];
-    assign \c3  = _e_2274[9:2];
-    assign \_m3  = _e_2274[1:0];
-    assign _e_3894 = {\clr };
-    assign _e_3893 = ~_e_3894;
-    assign _e_2284 = _e_3893;
-    assign _e_3906 = {\rst_n };
-    assign _e_3907 = {_e_2284};
-    assign _e_3905 = _e_3906 & _e_3907;
-    assign \mac_rst_n  = _e_3905;
+    \pmac::op_select::op_select  \op_select_3 (.rdr_i(\rdr3 ), .output__(_e_2243));
+    assign \a3  = _e_2243[23:16];
+    assign \b3  = _e_2243[15:8];
+    assign \c3  = _e_2243[7:0];
+    assign _e_3840 = {\clr };
+    assign _e_3839 = ~_e_3840;
+    assign _e_2251 = _e_3839;
+    assign _e_3852 = {\rst_n };
+    assign _e_3853 = {_e_2251};
+    assign _e_3851 = _e_3852 & _e_3853;
+    assign \mac_rst_n  = _e_3851;
     
-    assign _e_3267 = _e_3268_mut;
-    assign _e_2287 = {_e_3267};
-    assign {_e_3268_mut} = _e_2287_mut;
-    assign \acc0  = _e_2287[23:0];
-    assign _e_2287_mut[23:0] = \acc0_inv_mut ;
+    assign _e_3243 = _e_3244_mut;
+    assign _e_2254 = {_e_3243};
+    assign {_e_3244_mut} = _e_2254_mut;
+    assign \acc0  = _e_2254[23:0];
+    assign _e_2254_mut[23:0] = \acc0_inv_mut ;
     
-    assign _e_3269 = _e_3270_mut;
-    assign _e_2291 = {_e_3269};
-    assign {_e_3270_mut} = _e_2291_mut;
-    assign \acc1  = _e_2291[23:0];
-    assign _e_2291_mut[23:0] = \acc1_inv_mut ;
+    assign _e_3247 = _e_3248_mut;
+    assign _e_2258 = {_e_3247};
+    assign {_e_3248_mut} = _e_2258_mut;
+    assign \acc1  = _e_2258[23:0];
+    assign _e_2258_mut[23:0] = \acc1_inv_mut ;
     
-    assign _e_3276 = _e_3277_mut;
-    assign _e_2295 = {_e_3276};
-    assign {_e_3277_mut} = _e_2295_mut;
-    assign \acc2  = _e_2295[23:0];
-    assign _e_2295_mut[23:0] = \acc2_inv_mut ;
+    assign _e_3250 = _e_3251_mut;
+    assign _e_2262 = {_e_3250};
+    assign {_e_3251_mut} = _e_2262_mut;
+    assign \acc2  = _e_2262[23:0];
+    assign _e_2262_mut[23:0] = \acc2_inv_mut ;
     
-    assign _e_3282 = _e_3283_mut;
-    assign _e_2299 = {_e_3282};
-    assign {_e_3283_mut} = _e_2299_mut;
-    assign \acc3  = _e_2299[23:0];
-    assign _e_2299_mut[23:0] = \acc3_inv_mut ;
+    assign _e_3252 = _e_3253_mut;
+    assign _e_2266 = {_e_3252};
+    assign {_e_3253_mut} = _e_2266_mut;
+    assign \acc3  = _e_2266[23:0];
+    assign _e_2266_mut[23:0] = \acc3_inv_mut ;
+    (* src = "src/main.spade:54,18" *)
+    
+    \pmac::mac::mac  \mac_0 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c0 ), .di_a_i(\a0 ), .di_b_i(\b0 ), .out_o(\acc0_inv_mut ), .oe_i(_e_2278));
+    (* src = "src/main.spade:55,18" *)
+    
+    \pmac::mac::mac  \mac_1 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c1 ), .di_a_i(\a1 ), .di_b_i(\b1 ), .out_o(\acc1_inv_mut ), .oe_i(_e_2288));
+    (* src = "src/main.spade:56,18" *)
+    
+    \pmac::mac::mac  \mac_2 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c2 ), .di_a_i(\a2 ), .di_b_i(\b2 ), .out_o(\acc2_inv_mut ), .oe_i(_e_2298));
     (* src = "src/main.spade:57,18" *)
     
-    \pmac::mac::mac  \mac_0 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c0 ), .di_a_i(\a0 ), .di_b_i(\b0 ), .out_o(\acc0_inv_mut ), .oe_i(_e_2311));
-    (* src = "src/main.spade:58,18" *)
+    \pmac::mac::mac  \mac_3 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c3 ), .di_a_i(\a3 ), .di_b_i(\b3 ), .out_o(\acc3_inv_mut ), .oe_i(_e_2308));
+    (* src = "src/main.spade:60,20" *)
     
-    \pmac::mac::mac  \mac_1 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c1 ), .di_a_i(\a1 ), .di_b_i(\b1 ), .out_o(\acc1_inv_mut ), .oe_i(_e_2321));
-    (* src = "src/main.spade:59,18" *)
-    
-    \pmac::mac::mac  \mac_2 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c2 ), .di_a_i(\a2 ), .di_b_i(\b2 ), .out_o(\acc2_inv_mut ), .oe_i(_e_2331));
-    (* src = "src/main.spade:60,18" *)
-    
-    \pmac::mac::mac  \mac_3 (.clk_i(\clk ), .rst_n_i(\mac_rst_n ), .en_n_i(\mac_en_n ), .bias_i(\c3 ), .di_a_i(\a3 ), .di_b_i(\b3 ), .out_o(\acc3_inv_mut ), .oe_i(_e_2341));
-    (* src = "src/main.spade:63,20" *)
-    
-    \pmac::tdr_mux::tdr_mux  \tdr_mux_0 (.clk_i(\clk ), .rst_n_i(\rst_n ), .load_n_i(\tdr_load_n ), .r0_i(\acc0 ), .r1_i(\acc1 ), .r2_i(\acc2 ), .r3_i(\acc3 ), .byte_sel_i(\byte_sel ), .output__(_e_2343));
-    assign \lo  = _e_2343[15:8];
-    assign \hi  = _e_2343[7:0];
+    \pmac::tdr_mux::tdr_mux  \tdr_mux_0 (.clk_i(\clk ), .rst_n_i(\rst_n ), .load_n_i(\tdr_load_n ), .r0_i(\acc0 ), .r1_i(\acc1 ), .r2_i(\acc2 ), .r3_i(\acc3 ), .byte_sel_i(\byte_sel ), .output__(_e_2310));
+    assign \lo  = _e_2310[15:8];
+    assign \hi  = _e_2310[7:0];
     assign \uo_out_mut  = \lo ;
     
     assign \uio_out_mut  = \hi ;
     
-    (* src = "src/main.spade:67,18" *)
+    (* src = "src/main.spade:64,18" *)
     
-    \pmac::dir_switch::dir_switch  \dir_switch_0 (.out_mode_i(\out_mode ), .output__(_e_2362));
-    assign \uio_oe_mut  = _e_2362;
+    \pmac::dir_switch::dir_switch  \dir_switch_0 (.out_mode_i(\out_mode ), .output__(_e_2329));
+    assign \uio_oe_mut  = _e_2329;
     
     
 endmodule
@@ -1438,11 +1383,11 @@ module \std::conv::impl#13::as_bool  (
 endmodule
 
 
-module \std::conv::impl#14::as_uint[2088]  (
+module \std::conv::impl#14::as_uint[2075]  (
         input[23:0] self_i,
         output[23:0] output__
     );
-    `COCOTB_CODE( std::conv::impl#14::as_uint[2088] )
+    `COCOTB_CODE( std::conv::impl#14::as_uint[2075] )
     logic[23:0] \self ;
     assign \self  = self_i;
     logic[23:0] _e_860;
@@ -1451,11 +1396,11 @@ module \std::conv::impl#14::as_uint[2088]  (
 endmodule
 
 
-module \std::conv::impl#15::as_int[2099]  (
+module \std::conv::impl#15::as_int[2072]  (
         input[7:0] self_i,
         output[7:0] output__
     );
-    `COCOTB_CODE( std::conv::impl#15::as_int[2099] )
+    `COCOTB_CODE( std::conv::impl#15::as_int[2072] )
     logic[7:0] \self ;
     assign \self  = self_i;
     logic[7:0] _e_871;

@@ -4,7 +4,7 @@ project:
   author:       "Akshaj Shandilya and Benjamin Liu"
   description:  "4 parallel signed 8-bit MAC cores (acc += A*B + C) with a nibble-serial input and byte-serial output interface"
   language:     "Spade (compiled to SystemVerilog)"
-  clock_hz:     32000000
+  clock_hz:     50000000
 
   tiles: "2x2"         
   top_module:  "tt_um_pmac"

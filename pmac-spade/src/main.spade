@@ -38,10 +38,10 @@ entity tt_um_pmac(
     let rdr3 = inst sipo::sipo(clk, rst_n, sipo_en_n, n3);
 
     // Split each RDR into A, B, C (command decode is done by the controller)
-    let (a0, b0, c0, _m0) = op_select::op_select(rdr0, 0);
-    let (a1, b1, c1, _m1) = op_select::op_select(rdr1, 0);
-    let (a2, b2, c2, _m2) = op_select::op_select(rdr2, 0);
-    let (a3, b3, c3, _m3) = op_select::op_select(rdr3, 0);
+    let (a0, b0, c0) = op_select::op_select(rdr0);
+    let (a1, b1, c1) = op_select::op_select(rdr1);
+    let (a2, b2, c2) = op_select::op_select(rdr2);
+    let (a3, b3, c3) = op_select::op_select(rdr3);
 
     // 4 MACs
     let mac_rst_n = rst_n && !clr;
