@@ -6,9 +6,7 @@ mod op_select;
 mod tdr_mux;
 mod controller;
 
-// Top level: pure wiring, no logic.
-//   ui_in + uio_in (16 pins) -> 4 nibbles -> 4 SIPOs -> op_select -> 4 MACs -> tdr_mux -> uo_out + uio_out
-//   controller sequences everything from a 15-cycle counter.
+// Top level
 #[no_mangle(all)]
 entity tt_um_pmac(
     clk: clock,
@@ -20,12 +18,12 @@ entity tt_um_pmac(
     uio_out: inv uint<8>,
     uio_oe: inv uint<8>,
 ) {
-    // ---- Controller ----
+    // Controller
     // outputs: sipo_en_n, mac_en_n, clr, tdr_load_n, out_mode, byte_sel
     let (sipo_en_n, mac_en_n, clr, tdr_load_n, out_mode, byte_sel) =
         inst controller::controller(ui_in, clk, rst_n);
 
-    // ---- Input pins -> 4 nibbles (4 pins per core) ----
+    //Input pins 
     // core 0 = ui_in[3:0], core 1 = ui_in[7:4], core 2 = uio_in[3:0], core 3 = uio_in[7:4]
     let pins: uint<16> = (zext(uio_in) << 8) | zext(ui_in);
     let n0: uint<4> = trunc(pins);
@@ -33,23 +31,22 @@ entity tt_um_pmac(
     let n2: uint<4> = trunc(pins >> 8);
     let n3: uint<4> = trunc(pins >> 12);
 
-    // ---- 4 SIPOs (RDR0..RDR3) ----
+    // 4 SIPOs 
     let rdr0 = inst sipo::sipo(clk, rst_n, sipo_en_n, n0);
     let rdr1 = inst sipo::sipo(clk, rst_n, sipo_en_n, n1);
     let rdr2 = inst sipo::sipo(clk, rst_n, sipo_en_n, n2);
     let rdr3 = inst sipo::sipo(clk, rst_n, sipo_en_n, n3);
 
-    // ---- Split each RDR into A, B, C (command decode is done by the controller) ----
+    // Split each RDR into A, B, C (command decode is done by the controller)
     let (a0, b0, c0, _m0) = op_select::op_select(rdr0, 0);
     let (a1, b1, c1, _m1) = op_select::op_select(rdr1, 0);
     let (a2, b2, c2, _m2) = op_select::op_select(rdr2, 0);
     let (a3, b3, c3, _m3) = op_select::op_select(rdr3, 0);
 
-    // ---- 4 MACs ----
-    // Clear command = synchronous reset of the MACs only.
+    // 4 MACs
     let mac_rst_n = rst_n && !clr;
 
-    // mac(clk, rst_n, en_n, bias, di_a, di_b, out, oe) -- note: bias comes first
+    // mac(clk, rst_n, en_n, bias, di_a, di_b, out, oe) 
     let (acc0, acc0_inv) = port();
     let (acc1, acc1_inv) = port();
     let (acc2, acc2_inv) = port();
@@ -59,7 +56,7 @@ entity tt_um_pmac(
     let _core2 = inst mac::mac(clk, mac_rst_n, mac_en_n, c2, a2, b2, acc2_inv, true);
     let _core3 = inst mac::mac(clk, mac_rst_n, mac_en_n, c3, a3, b3, acc3_inv, true);
 
-    // ---- Output: TDR snapshot + byte mux ----
+    // Output
     let (lo, hi) = inst tdr_mux::tdr_mux(clk, rst_n, tdr_load_n, acc0, acc1, acc2, acc3, byte_sel);
 
     set uo_out = lo;

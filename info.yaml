@@ -6,7 +6,7 @@ project:
   language:     "Spade (compiled to SystemVerilog)"
   clock_hz:     32000000
 
-  tiles: "1x2"         
+  tiles: "2x2"         
   top_module:  "tt_um_pmac"
 
 
