@@ -3,6 +3,7 @@
 *.vcd
 *.fst
 *.fst.hier
+runs
 tt_submission
 src/user_config.json
 src/config_merged.json
@@ -11,5 +12,3 @@ test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
 tt/
-scratch/
-runs
