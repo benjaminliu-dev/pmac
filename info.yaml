@@ -1,0 +1,49 @@
+# Tiny Tapeout project information
+project:
+  title:        "Multi-Core Parallel Multiply and Accumulate ASIC"
+  author:       "Akshaj Shandilya and Benjamin Liu"
+  description:  "4 parallel signed 8-bit MAC cores (acc += A*B + C) with a nibble-serial input and byte-serial output interface"
+  language:     "Spade (compiled to SystemVerilog)"
+  clock_hz:     32000000
+
+  tiles: "1x2"         
+  top_module:  "tt_um_pmac"
+
+
+  source_files:
+    - "spade.sv"
+
+
+pinout:
+  # Inputs
+  ui[0]: "core0 nibble bit 0 / cmd bit 0"
+  ui[1]: "core0 nibble bit 1 / cmd bit 1"
+  ui[2]: "core0 nibble bit 2"
+  ui[3]: "core0 nibble bit 3"
+  ui[4]: "core1 nibble bit 0"
+  ui[5]: "core1 nibble bit 1"
+  ui[6]: "core1 nibble bit 2"
+  ui[7]: "core1 nibble bit 3"
+
+  # Outputs
+  uo[0]: "result byte A bit 0"
+  uo[1]: "result byte A bit 1"
+  uo[2]: "result byte A bit 2"
+  uo[3]: "result byte A bit 3"
+  uo[4]: "result byte A bit 4"
+  uo[5]: "result byte A bit 5"
+  uo[6]: "result byte A bit 6"
+  uo[7]: "result byte A bit 7"
+
+  # Bidirectional pins
+  uio[0]: "in: core2 nibble bit 0 / out: result byte B bit 0"
+  uio[1]: "in: core2 nibble bit 1 / out: result byte B bit 1"
+  uio[2]: "in: core2 nibble bit 2 / out: result byte B bit 2"
+  uio[3]: "in: core2 nibble bit 3 / out: result byte B bit 3"
+  uio[4]: "in: core3 nibble bit 0 / out: result byte B bit 4"
+  uio[5]: "in: core3 nibble bit 1 / out: result byte B bit 5"
+  uio[6]: "in: core3 nibble bit 2 / out: result byte B bit 6"
+  uio[7]: "in: core3 nibble bit 3 / out: result byte B bit 7"
+
+# Do not change!
+yaml_version: 6
